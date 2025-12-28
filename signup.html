@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body>
+<link rel="stylesheet" href="style.css">
+<link rel="homepage.html">
+<link rel="bmi.html">
+<link rel="wellness.html">
+<link rel="workout.html">
+<link rel="medical.html">
+<link rel="aboutus.html">
+<link rel="login.html">
+<div class="registerbox">
+<section id="signup">
+  <h2>Sign Up</h2>
+  <form class="registrationform" onsubmit="signup(event)">
+    <input type="text" placeholder="Name" required>
+<input type="number" placeholder="Age" required>
+<input type="text" placeholder="Gender" required>
+    <input type="email" id="signupUsername" placeholder="Email" required>
+    <input type="tel" placeholder="Phone" required>
+     <input type="password" id="signupPassword" placeholder="Password" required>
+    <button type="submit" class="headerbtn">Submit</button>
+  </form>
+</div>
+</section>
+<p id="signupMessage" style="color: green;"></p>
+<script>
+function signup(event) {
+  event.preventDefault();
+  const user = {
+    username: document.getElementById("signupUsername").value,
+    password: document.getElementById("signupPassword").value
+  };
+
+  localStorage.setItem("user", JSON.stringify(user));
+
+  document.getElementById("signupMessage").innerText =
+    "Signup successful! Redirecting to login...";
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 1500);
+}
+</script>
+</body>
+</html>

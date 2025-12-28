@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+<link rel="index.html">
+<link rel="homepage.html">
+<link rel="bmi.html">
+<link rel="wellness.html">
+<link rel="workout.html">
+<link rel="medical.html">
+<link rel="aboutus.html">
+<title>Page HomePage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<header>
+<div class="maincontainer">
+<div class="logocontainer">
+      <img src="logodesign.png" alt="Healthy Bunny BioMe Logo" class="logoimage">
+      <span class="logotext">Healthy Bunny BioMe</span>
+    </div>
+    <nav class="navlinks">
+        <a href="homepage.html">Home</a>
+        <a href="workout.html">Workout</a>
+<a href="medical.html">Medical Concerns</a>
+<a href="wellness.html">Wellness Tips</a>
+<a href="aboutus.html">About Us</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="headerright">  
+<button class="headerbtn"><a href="login.html" onclick="savePreviousPage()">Login</a>
+</button>
+<div class="menu-toggle">☰</div>
+</div>
+</div></header>
+<div id="message"></div>
+<p>Body Mass Index (BMI) helps assess whether a person’s weight is healthy for their height.
+It provides an early indication of potential health risks related to being underweight or overweight.
+BMI is a simple screening tool that supports healthier lifestyle and fitness decisions. Lets calculate your bmi to personalize your health journey</p>
+<img src="glasses.jfif" alt="Glasses Bunny" class="siteimages">
+<p>Provide the required details to get results now!</p>
+  <section>
+<div class="bmicalculator"> 
+<section id="bmi">
+    <h2>Calculator</h2>
+    <form class="calculation" id="bmiForm">
+<input type="number" id="feet" placeholder="Feet">
+<input type="number" id="inches" placeholder="Inches">
+<input type="number" id="weight" placeholder="Weight (kg)">
+      <button class="headerbtn">Calculate</button>
+    </form>
+  </div>
+</section>
+
+</form>
+
+<p id="result" class="bmiresult"></p>
+
+  </form>
+</div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Mobile menu
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.navlinks');
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.style.display =
+      navLinks.style.display === 'flex' ? 'none' : 'flex';
+  });
+
+  document.getElementById("bmiForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const feet = parseInt(document.getElementById("feet").value) || 0;
+    const inches = parseInt(document.getElementById("inches").value) || 0;
+    const weight = parseFloat(document.getElementById("weight").value);
+
+    const totalInches = feet * 12 + inches;
+    const heightInMeters = totalInches * 0.0254;
+
+    const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(1);
+
+    let category = "";
+    if (bmi < 18.5) category = "Underweight";
+    else if (bmi < 25) category = "Normal weight";
+    else if (bmi < 30) category = "Overweight";
+    else category = "Obese";
+
+    document.getElementById("result").innerHTML = `
+      Your BMI is <strong>${bmi}</strong><br>
+      Category: <strong>${category}</strong>
+    `;
+  });
+
+  const message = sessionStorage.getItem("message");
+  if (message) {
+    document.getElementById("message").innerText = message;
+    sessionStorage.removeItem("message");
+  }
+
+});
+
+function savePreviousPage() {
+  sessionStorage.setItem("prevPage", window.location.href);
+}
+</script>
+<section id="contact">
+<h3>Contact Us</h3>
+  <p>123 Aliza&Hareem Street, City | Phone: +123456789 | Email: info@healthybunnybiome.com</p>
+  <iframe src="https://www.google.com/maps/embed" height="100%" width="100%" style="border:0;" allowfullscreen= " loading="lazy"></iframe>
+</section>
+
+<footer>
+  <div class="social">
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+  </div>
+  <p>© 2025 Healthy Bunny BioMe. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

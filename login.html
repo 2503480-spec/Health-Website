@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<body>
+<link rel="stylesheet" href="style.css">
+<link rel="homepage.html">
+<link rel="bmi.html">
+<link rel="wellness.html">
+<link rel="workout.html">
+<link rel="medical.html">
+<link rel="aboutus.html">
+<div class="registerbox">
+<section id="login">
+  <h2>Login Now!</h2>
+  <form class="registrationform" onsubmit="login(event)">
+    <input type="email" id="loginUsername" placeholder="Email" required>
+<input type="password" id="loginPassword" placeholder="Password" required>
+    <button type="submit" class="headerbtn">Submit</button>
+<p style="color:black;">Dont have an existing account?</p><a href="signup.html">Create an account</a>
+  </form>
+</div>
+</section>
+<p id="loginMessage"></p>
+<script>
+function login(event) {
+  event.preventDefault();
+
+  const username = document.getElementById("loginUsername").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const storedUser = JSON.parse(localStorage.getItem("user"));
+
+  if (!storedUser) {
+    document.getElementById("loginMessage").innerText =
+      "No user found. Please sign up first.";
+    return;
+  }
+
+  if (username === storedUser.username &&
+      password === storedUser.password) {
+
+    sessionStorage.setItem("message", "Login successful!");
+
+    const prevPage = sessionStorage.getItem("prevPage");
+    window.location.href = prevPage ? prevPage : "index.html";
+
+  } else {
+    document.getElementById("loginMessage").innerText =
+      "Invalid email or password. If you are not registered please sign up first";
+  }
+}
+</script>
+
+</body>
+</html>
